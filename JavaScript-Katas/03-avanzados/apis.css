@@ -1,0 +1,4 @@
+body { margin: 0; padding: 30px 16px; font-family: Arial, sans-serif; text-align: center; background: #f3f4f6; color: #20242c; }
+select { max-width: 100%; padding: 10px; font-size: 16px; }
+img { display: block; max-width: 90%; width: 320px; max-height: 480px; object-fit: contain; margin: 30px auto; }
+img[hidden] { display: none; }

@@ -1,0 +1,15 @@
+/* Estilos sencillos para dar aspecto de web completa. */
+body { margin: 0; font-family: Arial, sans-serif; background: #171717; color: #f4f0e8; }
+header { padding: 24px 8%; border-bottom: 1px solid #555; }
+header p { color: #ffb35c; font-weight: bold; letter-spacing: 3px; }
+nav a { margin-right: 18px; color: #f4f0e8; }
+main { max-width: 1000px; margin: auto; padding: 0 24px; }
+section { padding: 45px 0; }
+h1 { font-size: 48px; line-height: 1.1; margin: 20px 0; }
+h2 { font-size: 28px; }
+p { line-height: 1.6; }
+.boton { display: inline-block; background: #ffb35c; color: #171717; padding: 14px 20px; margin-top: 15px; text-decoration: none; }
+ul { list-style: none; padding: 0; }
+li { padding: 22px; margin: 12px 0; background: #282828; border-left: 4px solid #ffb35c; font-size: 20px; }
+footer { padding: 28px; text-align: center; background: #101010; color: #ccc; }
+@media (max-width: 500px) { h1 { font-size: 36px; } nav a { display: inline-block; margin-bottom: 12px; } }

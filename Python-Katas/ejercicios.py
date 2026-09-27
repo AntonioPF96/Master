@@ -18,8 +18,8 @@ from functools import reduce
 def frecuencias_letras(texto):
     frecuencias = {}
     for letra in texto:
-        # No cuento los espacios.
-        if letra != " ":
+        # Solo cuento letras, así que los espacios y los signos se quedan fuera.
+        if letra.isalpha():
             if letra in frecuencias:
                 frecuencias[letra] = frecuencias[letra] + 1
             else:
@@ -684,20 +684,31 @@ def contar_palabras(texto):
 
 
 def reemplazar_palabras(texto, palabra_original, palabra_nueva):
-    palabras = texto.split()
-    for i in range(len(palabras)):
-        if palabras[i] == palabra_original:
-            palabras[i] = palabra_nueva
-    return " ".join(palabras)
+    resultado = ""
+    palabra = ""
+    # Voy juntando cada palabra y dejo los espacios y saltos de línea como estaban.
+    for caracter in texto:
+        if caracter.isspace():
+            if palabra != "" and palabra == palabra_original:
+                resultado = resultado + palabra_nueva
+            else:
+                resultado = resultado + palabra
+            resultado = resultado + caracter
+            palabra = ""
+        else:
+            palabra = palabra + caracter
+
+    # La última palabra puede no tener ningún espacio después.
+    if palabra != "" and palabra == palabra_original:
+        resultado = resultado + palabra_nueva
+    else:
+        resultado = resultado + palabra
+    return resultado
 
 
 def eliminar_palabra(texto, palabra_eliminar):
-    palabras = texto.split()
-    resultado = []
-    for palabra in palabras:
-        if palabra != palabra_eliminar:
-            resultado.append(palabra)
-    return " ".join(resultado)
+    # Para quitarla uso la misma función, pero la cambio por un texto vacío.
+    return reemplazar_palabras(texto, palabra_eliminar, "")
 
 
 def procesar_texto(texto, opcion, *argumentos):
@@ -758,14 +769,17 @@ def pedir_hora():
 # ========================================================================
 
 def calificacion_texto(nota):
-    if type(nota) != int or nota < 0 or nota > 100:
-        raise ValueError("La nota debe ser un número entero entre 0 y 100.")
+    if type(nota) != int and type(nota) != float:
+        raise ValueError("La nota debe ser un número entre 0 y 100.")
+    if not (nota >= 0 and nota <= 100):
+        raise ValueError("La nota debe estar entre 0 y 100.")
 
-    if nota <= 69:
+    # También acepto decimales: por ejemplo, 69.5 sigue estando por debajo de 70.
+    if nota < 70:
         return "insuficiente"
-    elif nota <= 79:
+    elif nota < 80:
         return "bien"
-    elif nota <= 89:
+    elif nota < 90:
         return "muy bien"
     else:
         return "excelente"
@@ -773,7 +787,7 @@ def calificacion_texto(nota):
 
 def pedir_calificacion():
     try:
-        nota = int(input("Introduce la calificación entera, de 0 a 100: "))
+        nota = float(input("Introduce la calificación, de 0 a 100: "))
         resultado = calificacion_texto(nota)
         print("Calificación:", resultado)
         return resultado

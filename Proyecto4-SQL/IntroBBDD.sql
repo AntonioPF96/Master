@@ -35,13 +35,11 @@ FROM bookings.aircrafts_data;
 -- EJERCICIO 4
 -- Extraer los identificadores de los vuelos que han volado
 -- con un Boeing 737, cuyo código de modelo es 733.
--- Aquí entiendo "han volado" como que el avión ya ha salido.
--- Compruebo que tenga una salida real en actual_departure.
+-- Busco los vuelos que tienen el código de avión 733.
 
 SELECT flight_id
 FROM bookings.flights
-WHERE aircraft_code = '733'
-  AND actual_departure IS NOT NULL;
+WHERE aircraft_code = '733';
 
 
 -- EJERCICIO 5

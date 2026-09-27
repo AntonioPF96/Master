@@ -18,7 +18,7 @@ app.use(function (req, res) {
   res.status(404).json({ mensaje: "La ruta no existe" });
 });
 
-// Los errores de las rutas llegan aquí con next(error).
+// Aquí llegan los errores de las rutas y los errores al leer la petición.
 // Dejo los cuatro parámetros porque Express los necesita para reconocer esta función.
 app.use(function (error, req, res, next) {
   if (error.type === "entity.parse.failed") {
@@ -26,6 +26,15 @@ app.use(function (error, req, res, next) {
   }
   if (error.type === "entity.too.large") {
     return res.status(413).json({ mensaje: "El JSON es demasiado grande" });
+  }
+  if (error instanceof URIError) {
+    return res.status(400).json({ mensaje: "La dirección de la petición está mal escrita" });
+  }
+  if (error.type === "charset.unsupported") {
+    return res.status(415).json({ mensaje: "El juego de caracteres no está admitido" });
+  }
+  if (error.type === "encoding.unsupported") {
+    return res.status(415).json({ mensaje: "La codificación del cuerpo no está admitida" });
   }
   if (error.name === "ValidationError" || error.name === "CastError") {
     return res.status(400).json({ mensaje: "Los datos no son válidos" });
